@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy – AVO Flow | CodeWaves Developers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --surface: #111827;
+      --surface2: #1a2235;
+      --border: rgba(99,179,237,0.12);
+      --accent: #63b3ed;
+      --accent2: #4fd1c5;
+      --gold: #f6c90e;
+      --text: #e2e8f0;
+      --muted: #8898aa;
+      --heading-font: 'Playfair Display', Georgia, serif;
+      --body-font: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* ── HERO HEADER ── */
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 24px 60px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% -10%, rgba(99,179,237,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 90%, rgba(79,209,197,0.10) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+
+    .brand span.dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent2);
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.4; transform:scale(0.7); }
+    }
+
+    header h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #e2e8f0 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header .sub {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .meta-chip {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .meta-chip strong {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 48px;
+      padding: 36px 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .section:hover {
+      border-color: rgba(99,179,237,0.28);
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      border-radius: 0 0 0 16px;
+    }
+
+    .section-num {
+      font-family: var(--heading-font);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section h2 {
+      font-family: var(--heading-font);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    .section p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    /* ── LISTS ── */
+    ul.policy-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    ul.policy-list li::before {
+      content: '▸';
+      color: var(--accent2);
+      font-size: 12px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight {
+      background: linear-gradient(135deg, rgba(99,179,237,0.07), rgba(79,209,197,0.05));
+      border: 1px solid rgba(99,179,237,0.2);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-top: 18px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .highlight strong { color: var(--accent); }
+
+    /* ── CONTACT CARD ── */
+    .contact-card {
+      background: linear-gradient(135deg, var(--surface2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,179,237,0.1), transparent 70%);
+    }
+
+    .contact-card h2 {
+      font-family: var(--heading-font);
+      font-size: 1.6rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p { color: var(--muted); margin-bottom: 24px; }
+
+    .contact-link {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #0b0f1a;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .contact-link:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      .section { padding: 26px 22px; }
+      .contact-card { padding: 28px 22px; }
+      header { padding: 60px 20px 44px; }
+    }
+
+    /* ── SCROLL FADE-IN ── */
+    .section, .contact-card {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fadeUp 0.6s forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section:nth-child(1)  { animation-delay: 0.05s; }
+    .section:nth-child(2)  { animation-delay: 0.12s; }
+    .section:nth-child(3)  { animation-delay: 0.19s; }
+    .section:nth-child(4)  { animation-delay: 0.26s; }
+    .section:nth-child(5)  { animation-delay: 0.33s; }
+    .section:nth-child(6)  { animation-delay: 0.40s; }
+    .section:nth-child(7)  { animation-delay: 0.47s; }
+    .section:nth-child(8)  { animation-delay: 0.54s; }
+    .section:nth-child(9)  { animation-delay: 0.61s; }
+    .contact-card          { animation-delay: 0.68s; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand"><span class="dot"></span> CodeWaves Developers</div>
+  <h1>Privacy Policy</h1>
+  <p class="sub">AVO Flow — Field Verification &amp; Recovery Management</p>
+  <div class="meta-row">
+    <div class="meta-chip"><strong>AVO Flow</strong>Android Application</div>
+    <div class="meta-chip"><strong>Effective Date</strong>May 23, 2025</div>
+    <div class="meta-chip"><strong>Last Updated</strong>May 23, 2025</div>
+  </div>
+</header>
+
+<!-- BODY -->
+<div class="container">
+
+  <!-- 1 -->
+  <div class="section">
+    <span class="section-num">01 — Introduction</span>
+    <h2>Our Commitment to Your Privacy</h2>
+    <p>Welcome to <strong style="color:#e2e8f0">AVO Flow</strong>, developed and maintained by <strong style="color:#e2e8f0">CodeWaves Developers</strong>. We are deeply committed to protecting the privacy and security of every individual whose data is handled through our application.</p>
+    <p>This Privacy Policy explains in clear terms what information we collect, how we use it, how we protect it, and what rights you hold over your data. By installing or using AVO Flow, you agree to the practices described herein.</p>
+    <div class="highlight">
+      <strong>Who this applies to:</strong> This policy governs all users of the AVO Flow Android application, including field verification officers, recovery managers, and their respective organisations.
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="section">
+    <span class="section-num">02 — Information We Collect</span>
+    <h2>Data Collected Within the App</h2>
+    <p>AVO Flow collects information that is strictly necessary to perform field verification and customer management functions. This includes:</p>
+    <ul class="policy-list">
+      <li><strong style="color:#e2e8f0">Customer &amp; Guarantor Data:</strong> Names, CNIC numbers, contact details, and associated guarantor information entered manually or imported from PDF files.</li>
+      <li><strong style="color:#e2e8f0">Scanned Document Images:</strong> Photos of CNICs, cheques, and identity documents captured using the in-app document scanner.</li>
+      <li><strong style="color:#e2e8f0">Location Data:</strong> GPS coordinates and Google Plus Codes of customer premises, recorded during on-site verification visits.</li>
+      <li><strong style="color:#e2e8f0">Device Information:</strong> Basic device identifiers required for app functionality and crash diagnostics.</li>
+      <li><strong style="color:#e2e8f0">Google Account (OAuth):</strong> Used solely to authenticate and access the Google Drive AppDataFolder for encrypted backups.</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <div class="section">
+    <span class="section-num">03 — How We Use Your Data</span>
+    <h2>Purpose of Data Processing</h2>
+    <p>All data collected by AVO Flow is used exclusively to power the features of the application. Specifically, we use your data to:</p>
+    <ul class="policy-list">
+      <li>Create, manage, and update customer verification records and profiles.</li>
+      <li>Automatically extract identity information from CNICs using on-device OCR (Google ML Kit).</li>
+      <li>Calculate road distances and enable one-tap navigation to customer locations.</li>
+      <li>Generate professional, branded verification reports for sharing via WhatsApp, Email, or PDF.</li>
+      <li>Sync records in real time to Firebase Firestore for centralised team access.</li>
+      <li>Create encrypted backup archives stored securely in your personal Google Drive.</li>
+    </ul>
+    <div class="highlight">
+      <strong>No advertising. No tracking.</strong> We do not use your data for advertising, profiling, or any commercial purpose beyond the direct operation of AVO Flow.
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="section">
+    <span class="section-num">04 — Data Storage &amp; Security</span>
+    <h2>How We Protect Your Information</h2>
+    <p>Security is a foundational element of AVO Flow's architecture, not an afterthought. We employ multiple layers of protection:</p>
+    <ul class="policy-list">
+      <li><strong style="color:#e2e8f0">AES-256 Encryption:</strong> All backup archives (Vault files) are encrypted with 256-bit AES before leaving your device.</li>
+      <li><strong style="color:#e2e8f0">Private Google Drive Storage:</strong> Backups are stored in the <em>AppDataFolder</em> of your personal Google Drive — a hidden partition accessible only by AVO Flow.</li>
+      <li><strong style="color:#e2e8f0">Firebase Security Rules:</strong> Cloud data in Firebase Firestore and Realtime Database is protected by strict security rules that prevent unauthorised access.</li>
+      <li><strong style="color:#e2e8f0">Local Room Database:</strong> On-device data is stored in an encrypted Room (SQLite) database.</li>
+      <li><strong style="color:#e2e8f0">Code Obfuscation:</strong> The application binary is obfuscated using ProGuard/R8 to resist reverse engineering.</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="section">
+    <span class="section-num">05 — Third-Party Services</span>
+    <h2>External Services We Rely On</h2>
+    <p>AVO Flow integrates with trusted third-party services to deliver its features. Each service is used strictly within the scope described below:</p>
+    <ul class="policy-list">
+      <li><strong style="color:#e2e8f0">Google ML Kit (Vision):</strong> On-device OCR for CNIC scanning. No image data is sent to Google servers.</li>
+      <li><strong style="color:#e2e8f0">Firebase (Google LLC):</strong> Cloud database for real-time sync of customer records.</li>
+      <li><strong style="color:#e2e8f0">Google Drive API:</strong> Encrypted backup storage in the user's private AppDataFolder.</li>
+      <li><strong style="color:#e2e8f0">Google Maps / Open Location Code:</strong> Navigation and Plus Code generation for customer locations.</li>
+    </ul>
+    <p>These services are governed by their own privacy policies. We encourage you to review <a href="https://policies.google.com/privacy" style="color:var(--accent)">Google's Privacy Policy</a> for further details.</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="section">
+    <span class="section-num">06 — Permissions Requested</span>
+    <h2>Android Permissions &amp; Why We Need Them</h2>
+    <ul class="policy-list">
+      <li><strong style="color:#e2e8f0">Camera:</strong> To scan CNICs and capture document photos for verification reports.</li>
+      <li><strong style="color:#e2e8f0">Location (Fine &amp; Coarse):</strong> To record customer premises coordinates using GPS and Plus Codes.</li>
+      <li><strong style="color:#e2e8f0">Storage (Read/Write):</strong> To save and access verification reports and backup files on the device.</li>
+      <li><strong style="color:#e2e8f0">Internet:</strong> To sync records with Firebase and upload backups to Google Drive.</li>
+      <li><strong style="color:#e2e8f0">Google Account (OAuth2):</strong> To authenticate for Google Drive backup functionality.</li>
+    </ul>
+    <div class="highlight">
+      Each permission is requested only when the relevant feature is first used and can be revoked at any time via Android Settings.
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="section">
+    <span class="section-num">07 — Data Sharing &amp; Disclosure</span>
+    <h2>We Do Not Sell Your Data</h2>
+    <p>CodeWaves Developers does not sell, rent, or trade any personal data to third parties. Data is only shared in the following limited circumstances:</p>
+    <ul class="policy-list">
+      <li><strong style="color:#e2e8f0">With Firebase/Google:</strong> As described above for cloud sync and backup purposes only.</li>
+      <li><strong style="color:#e2e8f0">User-Initiated Sharing:</strong> When you explicitly share a verification report via WhatsApp, Email, or another app, the data is shared to the destination you choose.</li>
+      <li><strong style="color:#e2e8f0">Legal Obligation:</strong> If required by law or a valid legal process, we may disclose information to comply with applicable regulations.</li>
+    </ul>
+  </div>
+
+  <!-- 8 -->
+  <div class="section">
+    <span class="section-num">08 — Your Rights</span>
+    <h2>Control Over Your Data</h2>
+    <p>You maintain full control over the data stored within AVO Flow. You may, at any time:</p>
+    <ul class="policy-list">
+      <li>Access and view all customer records stored locally and in the cloud.</li>
+      <li>Delete individual records or wipe all local data from within the app.</li>
+      <li>Remove Google Drive backup archives via your Google Drive account settings.</li>
+      <li>Revoke Google account access via your Google Account permissions page.</li>
+      <li>Request data deletion by contacting us at the email address below.</li>
+    </ul>
+  </div>
+
+  <!-- 9 -->
+  <div class="section">
+    <span class="section-num">09 — Children's Privacy</span>
+    <h2>Not Intended for Minors</h2>
+    <p>AVO Flow is designed exclusively for professional use by adults employed in field verification, microfinance, and related industries. We do not knowingly collect personal information from individuals under the age of 13.</p>
+    <p>If you believe that a minor has provided personal data through our application, please contact us immediately so we can take appropriate action.</p>
+  </div>
+
+  <!-- 10 -->
+  <div class="section">
+    <span class="section-num">10 — Changes to This Policy</span>
+    <h2>Policy Updates</h2>
+    <p>We may update this Privacy Policy from time to time to reflect changes in our practices, technology, or legal requirements. When we do, we will revise the "Last Updated" date at the top of this page.</p>
+    <p>For significant changes, we will notify users through an in-app notification or via the Play Store update notes. Continued use of AVO Flow after a policy update constitutes your acceptance of the revised terms.</p>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-card">
+    <h2>Get in Touch</h2>
+    <p>Have questions about this Privacy Policy or how your data is handled?<br/>We're here to help — reach out directly.</p>
+    <a class="contact-link" href="mailto:rootkalli786@gmail.com">rootkalli786@gmail.com</a>
+    <p style="margin-top:20px; font-size:13px;">
+      <strong style="color:#e2e8f0">Abbas</strong> — CodeWaves Developers<br/>
+      <span style="color:var(--muted)">Developer &amp; Data Controller, AVO Flow</span>
+    </p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 <span>CodeWaves Developers</span>. All rights reserved.</p>
+  <p style="margin-top:6px;">AVO Flow — Field Verification &amp; Recovery Management Application</p>
+</footer>
+
+</body>
+</html>
